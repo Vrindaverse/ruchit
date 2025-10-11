@@ -1,0 +1,89 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import useEmblaCarousel from "embla-carousel-react";
+
+const firstMeetingStory = [
+  "Yaad haina hmara first time milna kaise aapne risk liyaa mere se milne ke liye ❣️",
+  "Phle phle thoda sa awkward hua thhaa, but uss waqtt dheere dheere sbb samay ke saath theek ho he gaya tha.",
+  "I still remember that moment, kbi nhi bhool skta mai hmara first time milna."
+];
+
+const images = [
+  "/src/assets/first3.jpeg",
+  "/src/assets/first2.jpeg",
+  "/src/assets/first1.jpeg",
+];
+
+export default function FirstMeeting() {
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true });
+
+  // Proper browser-safe timer type
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!embla) return;
+
+    // Start autoplay
+    timerRef.current = window.setInterval(() => embla.scrollNext(), 3000);
+
+    // Clean up safely
+    return () => {
+      if (timerRef.current !== null) {
+        clearInterval(timerRef.current);
+      }
+    };
+  }, [embla]);
+
+  return (
+    <section className="min-h-screen bg-gradient-to-b from-[#f7e6ce] to-[#f5dcc0] px-4 py-16 flex flex-col items-center text-[#5b344f]">
+      
+      <motion.h2
+        className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+        Our First Meeting 💖
+      </motion.h2>
+
+      <div className="flex flex-col gap-6 max-w-3xl w-full mb-12">
+        {firstMeetingStory.map((line, i) => (
+          <motion.p
+            key={i}
+            className="text-lg md:text-2xl leading-relaxed text-center md:text-left"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.8, delay: i * 0.3 }}
+          >
+            {line}
+          </motion.p>
+        ))}
+      </div>
+
+      {/* Embla Carousel */}
+      <div
+        className="w-full max-w-3xl overflow-hidden rounded-3xl shadow-lg"
+        ref={emblaRef}
+      >
+        <div className="flex">
+          {images.map((img, i) => (
+            <div key={i} className="flex-[0_0_100%] p-2">
+              <motion.img
+                src={img}
+                alt={`Meeting ${i + 1}`}
+                className="w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] object-contain rounded-3xl"
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

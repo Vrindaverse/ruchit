@@ -1,0 +1,207 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+
+// ✅ Local imports (safe for build)
+import last1 from "../assets/last1.jpeg";
+import last2 from "../assets/last2.jpeg";
+import last3 from "../assets/last3.jpeg";
+import last4 from "../assets/last4.jpeg";
+import last5 from "../assets/last5.jpeg";
+import last6 from "../assets/last6.jpeg";
+import last7 from "../assets/last7.jpeg";
+
+import video1 from "../assets/Video1.jpeg";
+import video2 from "../assets/Video2.jpeg";
+import diya1 from "../assets/diya1.jpeg";
+import diya2 from "../assets/diya2.jpeg";
+import diya3 from "../assets/diya3.jpeg";
+import tshirt1 from "../assets/tshirt1.jpeg";
+
+interface Memory {
+  title?: string;
+  text: string[];
+  images?: string[];
+}
+
+const MemoryCard = ({ title, text, images }: Memory) => {
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    if (!embla) return;
+    const timer = setInterval(() => embla.scrollNext(), 4000);
+    embla.on("select", () => setSelectedIndex(embla.selectedScrollSnap()));
+    return () => clearInterval(timer);
+  }, [embla]);
+
+  return (
+    <section className="relative w-full px-6 py-20 flex flex-col items-center overflow-hidden bg-gradient-to-b from-[#f7e6ce] to-[#f5dcc0]">
+      {/* Floating hearts */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 0.15 }}
+      >
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-5xl"
+            initial={{ y: 0, opacity: 0.5 }}
+            animate={{ y: [0, -40, 0], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 6 + i, repeat: Infinity }}
+            style={{
+              left: `${10 + i * 12}%`,
+              top: `${10 + i * 10}%`,
+            }}
+          >
+            💞
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {/* Title */}
+      {title && (
+        <motion.h2
+          className="text-4xl md:text-5xl font-[Dancing Script] mb-10 text-center drop-shadow-lg text-[#5b344f]"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          {title}
+        </motion.h2>
+      )}
+
+      {/* Text */}
+      <div className="flex flex-col gap-6 max-w-3xl text-center z-10">
+        {text.map((line, i) => (
+          <motion.p
+            key={i}
+            className="text-lg md:text-xl leading-relaxed font-medium text-[#5b344f]"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: i * 0.2 }}
+          >
+            {line}
+          </motion.p>
+        ))}
+      </div>
+
+      {/* Carousel */}
+      {images && images.length > 0 && (
+        <div
+          ref={emblaRef}
+          className="w-full max-w-3xl overflow-hidden rounded-3xl shadow-xl mt-12 relative group"
+        >
+          <div className="flex">
+            {images.map((img, i) => (
+              <motion.div
+                key={i}
+                className="flex-[0_0_100%] p-2"
+                animate={{
+                  scale: selectedIndex === i ? 1 : 0.97,
+                  opacity: selectedIndex === i ? 1 : 0.85,
+                }}
+              >
+                <div className="w-full h-80 md:h-[500px] overflow-hidden rounded-3xl bg-white/20">
+                  <img
+                    src={img}
+                    alt={`Memory ${i + 1}`}
+                    className="w-full h-full object-cover rounded-3xl select-none"
+                    draggable={false}
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Pagination dots */}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+            {images.map((_, i) => (
+              <motion.button
+                key={i}
+                onClick={() => embla?.scrollTo(i)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  selectedIndex === i ? "bg-[#5b344f] scale-125" : "bg-black/20"
+                }`}
+                whileHover={{ scale: 1.3 }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default function MemoriesPage() {
+  const memories: Memory[] = [
+    {
+      title: "The First Meeting 💖",
+      text: [
+        "Jab pehli baar milne ka plan bana tha…",
+        "Mai uppar nahi aaya, sirf niche se dekhta raha 😔",
+        "I know you were hurt, and I’m sorry… but maine thaan liya tha — next time, kuch bhi ho, piche nahi hatunga 💪",
+      ],
+    },
+    {
+      title: "Diya ke Ghar Wali Meet 🌸",
+      text: [
+        "Iss waqt hum Diya ke ghar pehli baar mile the 💫",
+        "Flower pot ke piche chhupna, baar-baar dekhna, so risky yet beautiful ❤️",
+        "We’re the ultimate Risk Takers 😎",
+      ],
+      images: [diya1, diya2, diya3],
+    },
+    {
+      title: "Shiv Ji Ki Kripa 🙏",
+      text: [
+        "Fir hum 3-4 times mile, Shiv Ji ki kripa se 🙏",
+        "Yatin aur Diya ke karan bhi… har moment ek blessing tha 💖",
+      ],
+      images: [last1],
+    },
+    {
+      title: "T-shirt Moment 💕",
+      text: ["Jab aapne meri t-shirt pehni… I swear that moment froze my heart 😭💖"],
+      images: [tshirt1],
+    },
+    {
+      title: "Video Calls Memories 📱",
+      text: ["Yeh hamare video call moments hai… distance ke bawajood hum hamesha connected rahe 💞"],
+      images: [video1, video2],
+    },
+    {
+      title: "Shambu Mandir & Walk 🕯️",
+      text: ["Mandir ke bahar thoda sa walk… it felt like time stopped and hearts were racing 💫"],
+    },
+    {
+      title: "Almirah Day 😭",
+      text: [
+        "That day at Diya’s home… omg 😭",
+        "Almira ke andar ghussna, dam ghut gaya, still waited just for you ❤️",
+        "Then that hug… unforgettable 😭💞",
+      ],
+      images: [last1, last2, last3, last4, last5, last6, last7],
+    },
+    {
+      title: "Final Words ❤️",
+      text: [
+        "This was my small surprise for you 💕",
+        "Maybe not perfect, but from my heart. I love you, meri jaan ❤️",
+      ],
+    },
+  ];
+
+  return (
+    <main className="flex flex-col items-center bg-gradient-to-b from-[#f7e6ce] to-[#f5dcc0]">
+      {memories.map((mem, idx) => (
+        <MemoryCard key={idx} {...mem} />
+      ))}
+    </main>
+  );
+}

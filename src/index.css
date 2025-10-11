@@ -1,0 +1,10 @@
+@import "tailwindcss";
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-gradient-to-b from-[#f7e6ce] to-[#f5dcc0] text-[#3d3d3d];
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', sans-serif; 
+}

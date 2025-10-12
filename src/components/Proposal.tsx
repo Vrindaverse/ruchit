@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function Proposal() {
-  const [open, setOpen] = useState(true);
+  const [open] = useState(true);
   const [answer, setAnswer] = useState<"yes" | "no" | null>(null);
   const [hearts, setHearts] = useState<number[]>([]);
   const [showPopup, setShowPopup] = useState(false);

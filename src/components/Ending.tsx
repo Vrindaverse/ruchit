@@ -150,15 +150,18 @@ export default function MemoriesPage() {
     },
     {
       title: "Diya ke Ghar Wali Meet 🌸",
-      text: [
-        "Iss waqt hum Diya ke ghar pehli baar mile the 💫",
-        "Flower pot ke piche chhupna, baar-baar dekhna, so risky yet beautiful ❤️",
-        "We’re the ultimate Risk Takers 😎",
-      ],
-      images: [diya1, diya2, diya3],
+
+    text: [
+      "Diya ke ghar pehli baar milna 😊",
+      "Iss waqt hum Diya ke ghar pehli baar mile the… yaad hai na, jaane ke time par kaise flower pot 🪴 ke piche chupe the mai aur Yatin 😂",
+      "Aur aap baar baar uppar mujhe dekhne ke liye aa rahi thi 😳",
+      "So risky yet beautiful moment ❤️",
+    ],
+  images: [diya1, diya2, diya3],
+
     },
     {
-      title: "Shiv Ji Ki Kripa 🙏",
+      title: " Our next moments 🙏",
       text: [
         "Fir hum 3-4 times mile, Shiv Ji ki kripa se 🙏",
         "Yatin aur Diya ke karan bhi… har moment ek blessing tha 💖",
@@ -180,11 +183,16 @@ export default function MemoriesPage() {
       text: ["Mandir ke bahar thoda sa walk… it felt like time stopped and hearts were racing 💫"],
     },
     {
-      title: "Almirah Day 😭",
+      title: "Last Day at Diya's Home 😭",
       text: [
-        "That day at Diya’s home… omg 😭",
-        "Almira ke andar ghussna, dam ghut gaya, still waited just for you ❤️",
-        "Then that hug… unforgettable 😭💞",
+        "Last din sbse zyada risky and dangerous thaa aapko to yaad he hogaa 😭🤐",
+        "Sahi mein saari umeeden chhootne lagi thi uss din...",
+        "Voh almirah ke andar ghusna kaafi damm ghut gaya tha 😩",
+        "Jab almirah ke bahar nikal kar aapne hug kraa, tab mann mein thodi rahat mili ❤️",
+        "Fir ussi din aapne apne haathon se mujhe khaana khilaya 🍛",
+        "I still remember that moment, aur main pray karta hoon ki aise din wapas na aaye 🥺",
+        "Aur jab Yatin aaya tab seene mein wapas ek umeed jaag gayi 💫",
+        "Seriouslyyy I love uu forever ❤️ And I love u sooo sooo muchh ❤️",
       ],
       images: [last1, last2, last3, last4, last5, last6, last7],
     },

@@ -8,6 +8,7 @@ import LoveLetter from "./components/LoveLetter";
 import FirstMeeting from "./components/Memorable";
 import MemorSection from "./components/Ending";
 import Loader from "./components/Loader"; 
+import Proposal from "./components/Proposal";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -24,6 +25,7 @@ function App() {
           <FirstMeeting />
           <LoveLetter />
           <MemorSection />
+          <Proposal />
         </>
       )}
     </div>

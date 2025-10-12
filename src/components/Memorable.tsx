@@ -3,35 +3,28 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 
+// Import images properly
+import first1 from "../assets/first1.jpeg";
+import first2 from "../assets/first2.jpeg";
+import first3 from "../assets/first3.jpeg";
+
 const firstMeetingStory = [
   "Yaad haina hmara first time milna kaise aapne risk liyaa mere se milne ke liye ❣️",
   "Phle phle thoda sa awkward hua thhaa, but uss waqtt dheere dheere sbb samay ke saath theek ho he gaya tha.",
   "I still remember that moment, kbi nhi bhool skta mai hmara first time milna."
 ];
 
-const images = [
-  "/src/assets/first3.jpeg",
-  "/src/assets/first2.jpeg",
-  "/src/assets/first1.jpeg",
-];
+const images = [first3, first2, first1];
 
 export default function FirstMeeting() {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true });
-
-  // Proper browser-safe timer type
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!embla) return;
-
-    // Start autoplay
     timerRef.current = window.setInterval(() => embla.scrollNext(), 3000);
-
-    // Clean up safely
     return () => {
-      if (timerRef.current !== null) {
-        clearInterval(timerRef.current);
-      }
+      if (timerRef.current) clearInterval(timerRef.current);
     };
   }, [embla]);
 
@@ -63,11 +56,7 @@ export default function FirstMeeting() {
         ))}
       </div>
 
-      {/* Embla Carousel */}
-      <div
-        className="w-full max-w-3xl overflow-hidden rounded-3xl shadow-lg"
-        ref={emblaRef}
-      >
+      <div ref={emblaRef} className="w-full max-w-3xl overflow-hidden rounded-3xl shadow-lg">
         <div className="flex">
           {images.map((img, i) => (
             <div key={i} className="flex-[0_0_100%] p-2">

@@ -22,7 +22,7 @@ export default function LoveLetter() {
         the world gets just a little bit brighter.{"\n\n"}
         You’ve got this magical way of making me smile,  
         even when I didn’t know I needed it.{"\n\n"}
-        I just wanted to say… I really like you — like, *really really*. 💛
+        I just wanted to say… I really love you — like, *really really*. ❤️
       </motion.p>
     </section>
   );

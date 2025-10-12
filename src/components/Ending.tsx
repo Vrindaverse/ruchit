@@ -15,10 +15,19 @@ import last7 from "../assets/last7.jpeg";
 
 import video1 from "../assets/Video1.jpeg";
 import video2 from "../assets/Video2.jpeg";
+import video3 from "../assets/Video4.jpeg";
+import video4 from "../assets/Video3.jpeg";
+import video5 from "../assets/Video5.jpeg";
+
 import diya1 from "../assets/diya1.jpeg";
 import diya2 from "../assets/diya2.jpeg";
 import diya3 from "../assets/diya3.jpeg";
 import tshirt1 from "../assets/tshirt1.jpeg";
+import next1 from "../assets/next1.png";
+import shambu1 from "../assets/shambu1.jpeg";
+import shambu2 from "../assets/shambu2.jpeg";
+import shambu3 from "../assets/shambu3.jpeg";
+import shambu4 from "../assets/shambu4.jpeg";
 
 interface Memory {
   title?: string;
@@ -141,7 +150,7 @@ const MemoryCard = ({ title, text, images }: Memory) => {
 export default function MemoriesPage() {
   const memories: Memory[] = [
     {
-      title: "The First Meeting 💖",
+      title: "The First Meeting jo ki nhi hon paayi  💖",
       text: [
         "Jab pehli baar milne ka plan bana tha…",
         "Mai uppar nahi aaya, sirf niche se dekhta raha 😔",
@@ -149,7 +158,7 @@ export default function MemoriesPage() {
       ],
     },
     {
-      title: "Diya ke Ghar Wali Meet 🌸",
+      title: "First time meeting at Diya's home🏠",
 
     text: [
       "Diya ke ghar pehli baar milna 😊",
@@ -161,12 +170,12 @@ export default function MemoriesPage() {
 
     },
     {
-      title: " Our next moments 🙏",
+      title: " Our next moments 😊",
       text: [
         "Fir hum 3-4 times mile, Shiv Ji ki kripa se 🙏",
         "Yatin aur Diya ke karan bhi… har moment ek blessing tha 💖",
       ],
-      images: [last1],
+      images: [next1],
     },
     {
       title: "T-shirt Moment 💕",
@@ -176,11 +185,12 @@ export default function MemoriesPage() {
     {
       title: "Video Calls Memories 📱",
       text: ["Yeh hamare video call moments hai… distance ke bawajood hum hamesha connected rahe 💞"],
-      images: [video1, video2],
+      images: [video1, video2,video3,video4,video5],
     },
     {
-      title: "Shambu Mandir & Walk 🕯️",
-      text: ["Mandir ke bahar thoda sa walk… it felt like time stopped and hearts were racing 💫"],
+      title: "Aap Shambu Mandir moments 🙏🏻",
+      text: ["shiv ji ki kripa se mandir mein milee and uske baad bahar road pr thoda sa ghoome yeh moment b mere liye kaafi special haii utha he special jitnii ki aap khud ho 💫"],
+      images: [shambu1, shambu2,shambu3,shambu4],
     },
     {
       title: "Last Day at Diya's Home 😭",

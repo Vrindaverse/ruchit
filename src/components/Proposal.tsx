@@ -74,9 +74,12 @@ export default function Proposal() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.15 }}
             >
-              Tum meri kahani ki voh line ho jisme har baar smile aati hai 😳  
-              Aur... maine socha — kyun na is baar likh duin *tumhare saath* poori story 💌  
-              So... kya tum mere saath life ki next chapter likhogi? ✨
+            Mai aapke sath apni saari zindagi bitaana chahta hu, har khushi, har dukh mein aapka haath pakadkar chalna chahta hu, bas aap meri duniya ho. ❤️
+Aap meri zindagi ka voh hissa ho jo mai kbi khona nhi cahta 
+
+
+
+Kya aap poori zindagii mere saath mera haath pakad kr cahaloogii????🥺❤️
             </motion.p>
 
             <div className="mt-8 flex items-center justify-center gap-6 relative">

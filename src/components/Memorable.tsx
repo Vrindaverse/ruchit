@@ -7,6 +7,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import first1 from "../assets/first1.jpeg";
 import first2 from "../assets/first2.jpeg";
 import first3 from "../assets/first3.jpeg";
+import first4 from "../assets/first4.jpeg";
+import first5 from "../assets/first5.jpeg";
 
 const firstMeetingStory = [
   "Yaad haina hmara first time milna kaise aapne risk liyaa mere se milne ke liye ❣️",
@@ -14,7 +16,7 @@ const firstMeetingStory = [
   "I still remember that moment, kbi nhi bhool skta mai hmara first time milna."
 ];
 
-const images = [first3, first2, first1];
+const images = [first3, first2, first1,first4,first5];
 
 export default function FirstMeeting() {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true });

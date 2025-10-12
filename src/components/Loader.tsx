@@ -78,7 +78,7 @@ export default function Loader({ onFinish }: { onFinish: () => void }) {
         transition={{ duration: 1.5, delay: 1 }}
       >
         when <span className="font-semibold text-pink-400">Ruchit</span> meets{" "}
-        <span className="font-semibold text-pink-400">Ridhu</span>
+        <span className="font-semibold text-pink-400">Ridhima</span>
       </motion.p>
 
       {/* Rhythmic Music Bars */}

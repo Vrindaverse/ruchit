@@ -150,7 +150,7 @@ const MemoryCard = ({ title, text, images }: Memory) => {
 export default function MemoriesPage() {
   const memories: Memory[] = [
     {
-      title: "The First Meeting jo ki nhi hon paayi  💖",
+      title: "Our first meeting jo ki possible nhi ho paye",
       text: [
         "Jab pehli baar milne ka plan bana tha…",
         "Mai uppar nahi aaya, sirf niche se dekhta raha 😔",

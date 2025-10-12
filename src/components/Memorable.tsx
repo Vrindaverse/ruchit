@@ -9,14 +9,15 @@ import first2 from "../assets/first2.jpeg";
 import first3 from "../assets/first3.jpeg";
 import first4 from "../assets/first4.jpeg";
 import first5 from "../assets/first5.jpeg";
-
+import first6 from "../assets/first6.jpeg";
+import first7 from "../assets/first7.jpeg";
 const firstMeetingStory = [
   "Yaad haina hmara first time milna kaise aapne risk liyaa mere se milne ke liye ❣️",
   "Phle phle thoda sa awkward hua thhaa, but uss waqtt dheere dheere sbb samay ke saath theek ho he gaya tha.",
   "I still remember that moment, kbi nhi bhool skta mai hmara first time milna."
 ];
 
-const images = [first3, first2, first1,first4,first5];
+const images = [first7,first3, first2, first1,first4,first5,first6];
 
 export default function FirstMeeting() {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true });

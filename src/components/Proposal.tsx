@@ -180,13 +180,14 @@ Kya aap poori zindagii mere saath mera haath pakad kr cahaloogii????🥺❤️
                         <p className="text-sm text-[#5b344f]">
                           Dil garden garden ho gaya 🌸  
                           Tap the button for your special gift 🎁
-                        </p>
+                                                </p>
                         <button
-                          onClick={() => alert("🎁 Surprise Gift Activated! 🎉")}
+                          onClick={() => window.open("https://detectors.my.canva.site/ruchit-ridhima", "_blank")}
                           className="mt-4 px-6 py-2 rounded-full bg-[#ffdce6] text-[#6b2746] font-semibold animate-pulse"
                         >
                           Tap for Gift 🎁
                         </button>
+
                       </>
                     )}
                   </motion.div>

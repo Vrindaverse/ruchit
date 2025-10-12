@@ -10,7 +10,8 @@ import first3 from "../assets/first3.jpeg";
 import first4 from "../assets/first4.jpeg";
 import first5 from "../assets/first5.jpeg";
 import first6 from "../assets/first6.jpeg";
-import first7 from "../assets/first7.jpeg";
+import first7 from "../assets/first7.png";
+
 const firstMeetingStory = [
   "Yaad haina hmara first time milna kaise aapne risk liyaa mere se milne ke liye ❣️",
   "Phle phle thoda sa awkward hua thhaa, but uss waqtt dheere dheere sbb samay ke saath theek ho he gaya tha.",

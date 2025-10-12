@@ -23,10 +23,10 @@ export default function Proposal() {
       return () => clearTimeout(t);
     }
     if (answer === "no") {
-      setShowPopup(true); // show No popup immediately
+      setShowPopup(true); 
       const t = setTimeout(() => {
-        setFadePopup(true); // trigger fade out
-      }, 2000); // stay visible for 2 seconds
+        setFadePopup(true); 
+      }, 2000); 
       const t2 = setTimeout(() => {
         setShowPopup(false);
         setFadePopup(false);
